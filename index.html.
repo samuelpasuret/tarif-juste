@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarif Juste — Combien perds-tu à facturer trop bas ?</title>
+<meta name="description" content="Calcule ton tarif plancher et ton tarif conseillé en 1 minute.">
+<meta property="og:title" content="Tarif Juste — Combien perds-tu à facturer trop bas ?">
+<meta property="og:description" content="Calcule ton tarif plancher et ton tarif conseillé en 1 minute.">
+<style>
+:root{--ink:#1b1b1b;--paper:#f5f1e8;--accent:#d9480f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:24px 20px 60px}
+h1{font:700 34px/1.1 Georgia,serif;margin:8px 0 12px}
+h2{font:700 22px Georgia,serif;margin:28px 0 8px}
+.sub{color:#444}
+label{display:block;margin:14px 0 4px;font-weight:600}
+input{width:100%;padding:14px;font-size:18px;border:2px solid var(--ink);border-radius:6px;background:#fff}
+button,a.btn{display:block;width:100%;margin-top:20px;padding:16px;font-size:18px;font-weight:700;text-align:center;text-decoration:none;color:#fff;background:var(--accent);border:0;border-radius:6px}
+.box{background:#fff;border:2px solid var(--ink);border-radius:6px;padding:16px;margin-top:20px}
+.big{font:700 30px Georgia,serif;color:var(--accent)}
+.lock{opacity:.5;filter:blur(3px);user-select:none}
+.small{font-size:14px;color:#444;margin-top:10px}
+footer{font-size:13px;color:#555;margin-top:40px}
+</style>
+</head>
+<body>
+<main>
+<h1>Tu travailles beaucoup. Tu gagnes peu ?</h1>
+<p class="sub">Calcule en 1 minute le tarif journalier qu'il te faut vraiment, et ce que tu perds chaque année à facturer trop bas. Gratuit.</p>
+
+<label for="rev">Revenu net voulu par an (€)</label>
+<input id="rev" type="number" inputmode="decimal" placeholder="30000">
+<label for="chg">Charges par an : cotisations, assurance, matériel… (€)</label>
+<input id="chg" type="number" inputmode="decimal" placeholder="12000">
+<label for="jrs">Jours réellement facturables par an</label>
+<input id="jrs" type="number" inputmode="decimal" placeholder="150">
+<label for="act">Ce que tu factures aujourd'hui par jour (€)</label>
+<input id="act" type="number" inputmode="decimal" placeholder="250">
+<button id="go" type="button">Calculer mon tarif</button>
+
+<div id="res" class="box" hidden>
+<p>Tarif plancher (en dessous, tu perds de l'argent)<br><span class="big" id="plancher"></span></p>
+<p>Tarif conseillé (avec 20 % de marge)<br><span class="big" id="conseille"></span></p>
+<p id="ecart"></p>
+</div>
+
+<div id="paywall" class="box" hidden>
+<h2>Ton argumentaire pour annoncer la hausse</h2>
+<p class="lock">Bonjour, à partir du mois prochain mon tarif passera à … € par jour. Cette évolution reflète…</p>
+<a class="btn" href="REMPLACER_PAR_LIEN_STRIPE">Débloquer l'audit complet : 49 €</a>
+<p class="small">Paiement unique. Remboursé sur simple demande sous 14 jours.<br>Accès anticipé : l'argumentaire est envoyé par e-mail sous 24 h après paiement.</p>
+</div>
+
+<footer>Mentions légales : [raison sociale — SIRET — adresse à compléter] · CGV · Confidentialité</footer>
+</main>
+<script>
+var eur=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
+document.getElementById('go').onclick=function(){
+var rev=+document.getElementById('rev').value,chg=+document.getElementById('chg').value,
+jrs=+document.getElementById('jrs').value,act=+document.getElementById('act').value;
+if(!(rev>0&&jrs>0&&act>=0)){alert('Remplis le revenu, les jours et ton tarif actuel.');return}
+var pl=(rev+chg)/jrs,co=pl*1.2,perte=(co-act)*jrs;
+document.getElementById('plancher').textContent=eur(pl)+' / jour';
+document.getElementById('conseille').textContent=eur(co)+' / jour';
+document.getElementById('ecart').textContent=perte>0
+?'À '+eur(act)+' par jour, tu passes à côté d\'environ '+eur(perte)+' par an.'
+:'Ton tarif actuel couvre déjà le tarif conseillé. Bien joué.';
+document.getElementById('res').hidden=false;
+document.getElementById('paywall').hidden=false;
+document.getElementById('res').scrollIntoView({behavior:'smooth'});
+};
+</script>
+</body>
+</html>
